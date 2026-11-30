@@ -14,7 +14,7 @@ export const profile = {
 export const highlights = [
   { value: 'MSc', label: 'Computer Science, Memorial University' },
   { value: '1.5+ yrs', label: 'Industry ML and data engineering' },
-  { value: '91.6%', label: 'Accuracy of my deployed triage API' },
+  { value: 'Live', label: 'Deployed AI app you can try' },
 ]
 
 export const projects = [

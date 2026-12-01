@@ -23,7 +23,7 @@ export const about = [
 export const highlights = [
   { value: 'MSc', label: 'Computer Science, Memorial University' },
   { value: '1.5+ yrs', label: 'Industry ML and data engineering' },
-  { value: 'Live', label: 'Deployed AI app you can try' },
+  { value: '3 live', label: 'Deployed AI apps you can try' },
 ]
 
 export const projects = [
@@ -37,13 +37,49 @@ export const projects = [
       '91.6% accuracy on 3,079 held-out queries at about 4 ms per request',
       'Auto-handles 95% of tickets at 93.7% accuracy, with a configurable confidence threshold',
       'Correct help article ranked first for all 32 hand-labelled evaluation questions',
-      'Measured a fine-tuned DistilBERT against it: 0.35 points more accurate but 6.6x slower and 11x larger, so the simpler model stays in production',
+      'Fine-tuned DistilBERT for comparison: only 0.35 points more accurate but 6.6x slower on CPU and 11x larger, so the lighter model stays in production',
     ],
     images: ['./projects/support-ticket-triage-demo.png', './projects/support-ticket-triage-agent.png'],
     stack: ['Python', 'scikit-learn', 'FastAPI', 'Claude API', 'AI agents', 'Tool use', 'RAG', 'Docker', 'GitHub Actions', 'Render'],
     links: [
       { label: 'Live demo', href: 'https://support-ticket-triage-350p.onrender.com' },
       { label: 'Source code', href: 'https://github.com/paniztgp2002/support-ticket-triage' },
+    ],
+  },
+  {
+    featured: true,
+    name: 'Surface Defect Inspection',
+    tag: 'Live',
+    description:
+      'Computer vision for a visual inspection line: classifies magnetic tile photos into 5 defect types or defect-free, and only lets a tile pass without a person when the model is very sure it is defect-free.',
+    results: [
+      'Found near-copies of 140 of 202 test images in training, which inflated a baseline from 80% to 98% accuracy; rebuilt the split so each tile stays in one set',
+      'Fine-tuned MobileNetV3 reached 86.7% accuracy (vs 79.6% for HOG features) and was 4.4x faster than ResNet18 on CPU',
+      'At a 97% pass threshold, 93.8% of defective tiles are caught; served with ONNX Runtime, no PyTorch on the server',
+    ],
+    images: ['./projects/surface-defect-inspection-demo.png'],
+    stack: ['PyTorch', 'torchvision', 'Transfer learning', 'ONNX Runtime', 'FastAPI', 'Docker', 'GitHub Actions', 'Render'],
+    links: [
+      { label: 'Live demo', href: 'https://surface-defect-inspection.onrender.com' },
+      { label: 'Source code', href: 'https://github.com/paniztgp2002/surface-defect-inspection' },
+    ],
+  },
+  {
+    featured: true,
+    name: 'Well Production Estimator',
+    tag: 'Live',
+    description:
+      'A virtual flow meter on real Equinor Volve field data: estimates how much oil a well produced each day from its sensors and its latest well test, so operators don\'t need a meter on every well every day.',
+    results: [
+      'Cleaned 15,634 raw rows of real sensor data, including 1,921 days where dead gauges reported 0 instead of missing',
+      'Showed that a sensor-only model fails as the field declines (R² of -0.98 on later years), which a random split would have hidden',
+      'Anchoring the model to the latest well test cut validation error by 12%; on the final test years it tied the baseline, reported as is',
+    ],
+    images: ['./projects/well-production-estimator-demo.png'],
+    stack: ['Python', 'scikit-learn', 'pandas', 'Time-series validation', 'FastAPI', 'Docker', 'GitHub Actions', 'Render'],
+    links: [
+      { label: 'Live demo', href: 'https://well-production-estimator.onrender.com' },
+      { label: 'Source code', href: 'https://github.com/paniztgp2002/well-production-estimator' },
     ],
   },
   {
@@ -74,9 +110,9 @@ export const projects = [
 
 export const skills = [
   { group: 'Programming Languages', items: ['Python', 'R', 'SQL', 'Java', 'JavaScript', 'C / C++'] },
-  { group: 'ML & AI', items: ['PyTorch', 'scikit-learn', 'LLM APIs', 'AI agents', 'RAG', 'Model evaluation', 'Interpretable ML'] },
+  { group: 'ML & AI', items: ['PyTorch', 'scikit-learn', 'Hugging Face Transformers', 'Computer vision', 'Regression', 'LLM APIs', 'AI agents', 'RAG', 'Model evaluation', 'Interpretable ML'] },
   { group: 'Backend & APIs', items: ['FastAPI', 'Django', 'REST APIs', 'PostgreSQL'] },
-  { group: 'Deployment & DevOps', items: ['Docker', 'Singularity', 'GitHub Actions', 'CI/CD', 'Linux', 'Git'] },
+  { group: 'Deployment & DevOps', items: ['Docker', 'Singularity', 'ONNX Runtime', 'GitHub Actions', 'CI/CD', 'Linux', 'Git'] },
   { group: 'Data & Pipelines', items: ['pandas', 'NumPy', 'Nextflow', 'SLURM / HPC'] },
 ]
 

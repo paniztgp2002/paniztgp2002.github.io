@@ -129,12 +129,12 @@ function Project({ p }) {
   )
 }
 
-function AwardImage({ src, alt }) {
+function AwardImage({ src, alt, position }) {
   const [failed, setFailed] = useState(false)
   if (!src || failed) return null
   return (
     <a className="award-image" href={src} target="_blank" rel="noreferrer">
-      <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+      <img src={src} alt={alt} loading="lazy" style={{ objectPosition: position || 'center' }} onError={() => setFailed(true)} />
     </a>
   )
 }
@@ -185,7 +185,7 @@ export default function App() {
           <div className="grid-2">
             {awards.map((a) => (
               <div key={a.title} className="card award">
-                <AwardImage src={a.image} alt={a.title} />
+                <AwardImage src={a.image} alt={a.title} position={a.imagePosition} />
                 <div className="award-body">
                   <span className="pill">{a.period}</span>
                   <h3>{a.title}</h3>

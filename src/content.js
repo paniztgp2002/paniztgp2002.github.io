@@ -117,12 +117,14 @@ export const awards = [
     period: 'May 2026',
     description: 'Awarded Best Computer Science Poster at the Faculty of Science Interdisciplinary Conference.',
     image: './awards/best-computer-science-poster.jpg',
+    imagePosition: 'center 30%',
   },
   {
     title: 'Best Flash Talk Award',
-    org: 'Canadian Bioinformatics Hub Conference (CBHC 2026)',
+    org: 'CBHC 2026, national conference on computational biology and data science, MaRS Centre, Toronto',
     period: 'May 2026',
     description: 'Received the Exceptional Flash Talk Award for presenting my research in a short talk.',
     image: './awards/exceptional-flash-talk-award.jpg',
+    imagePosition: 'center 15%',
   },
 ]

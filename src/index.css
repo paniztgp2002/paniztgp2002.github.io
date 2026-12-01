@@ -131,7 +131,7 @@ li::marker { color: var(--accent); }
 /* Awards */
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
 .award { overflow: hidden; display: flex; flex-direction: column; }
-.award-image { display: block; aspect-ratio: 16 / 10; background: var(--chip); border-bottom: 1px solid var(--line); }
+.award-image { display: block; aspect-ratio: 4 / 3; background: var(--chip); border-bottom: 1px solid var(--line); }
 .award-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .award-body { padding: 34px 36px 38px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .award h3 { font-size: 1.45rem; font-weight: 600; line-height: 1.3; }

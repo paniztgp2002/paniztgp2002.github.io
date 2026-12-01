@@ -16,7 +16,7 @@ export const profile = {
 }
 
 export const about = [
-  'I have an MSc in Computer Science from Memorial University of Newfoundland and over a year and a half of industry experience building machine learning models and data pipelines that other people rely on.',
+  'I have an MSc in Computer Science from Memorial University of Newfoundland and over a year and a half of industry experience building data pipelines and software that other people rely on.',
   'My work covers the whole path from raw data to a working system: cleaning and structuring real-world datasets, training and evaluating models, and deploying them as APIs and automated, containerized pipelines. I care about models that are not only accurate, but also explainable, measurable and useful to the team using them.',
 ]
 
@@ -53,7 +53,7 @@ export const projects = [
     description:
       'Computer vision for a visual inspection line: classifies magnetic tile photos into 5 defect types or defect-free, and only lets a tile pass without a person when the model is very sure it is defect-free.',
     results: [
-      'Found near-copies of 140 of 202 test images in training, which inflated a baseline from 80% to 98% accuracy; rebuilt the split so each tile stays in one set',
+      'Split train and test by tile so the same tile never appears in both, giving a realistic accuracy estimate',
       'Fine-tuned MobileNetV3 reached 86.7% accuracy (vs 79.6% for HOG features) and was 4.4x faster than ResNet18 on CPU',
       'At a 97% pass threshold, 93.8% of defective tiles are caught; served with ONNX Runtime, no PyTorch on the server',
     ],
@@ -124,12 +124,13 @@ export const experience = [
     points: ['Develop features for a research data management web platform (Django, PostgreSQL).'],
   },
   {
-    role: 'Machine Learning & Data Pipeline Developer',
+    role: 'Research Software Developer',
     org: "NuclIQ Biologics, St. John's, NL",
-    period: '2025 to Oct 2026',
+    period: 'Jun 2025 to Oct 2026',
     points: [
       'Built and maintained automated, containerized data pipelines on HPC clusters.',
-      'Built ML classification models and diagnostics on real, messy datasets.',
+      'Wrote the Mitacs research proposal and benchmarked third-party classification tools against ground-truth data on precision and recall.',
+      'Wrote Python scripts to summarise and interpret results for the team.',
       'Mitacs Business Strategy Internship (6 months).',
     ],
   },

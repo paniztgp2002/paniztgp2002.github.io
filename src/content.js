@@ -108,3 +108,21 @@ export const education = [
     ],
   },
 ]
+
+// Images are optional: put certificate photos in public/awards/ with these names, or leave them out.
+export const awards = [
+  {
+    title: 'Best Computer Science Poster (Graduate or Undergraduate)',
+    org: 'Scientific Endeavours in Academia (SEA 2026), Faculty of Science, Memorial University of Newfoundland',
+    period: 'May 2026',
+    description: 'Awarded Best Computer Science Poster at the Faculty of Science Interdisciplinary Conference.',
+    image: './awards/best-computer-science-poster.jpg',
+  },
+  {
+    title: 'Best Flash Talk Award',
+    org: 'Canadian Bioinformatics Hub Conference (CBHC 2026)',
+    period: 'May 2026',
+    description: 'Received the Exceptional Flash Talk Award for presenting my research in a short talk.',
+    image: './awards/exceptional-flash-talk-award.jpg',
+  },
+]

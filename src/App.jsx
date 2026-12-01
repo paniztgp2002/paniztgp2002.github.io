@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { about, education, experience, profile, projects, skills } from './content.js'
+import { about, awards, education, experience, profile, projects, skills } from './content.js'
 
 function Icon({ name, size = 22 }) {
   const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }
@@ -38,6 +38,7 @@ function Nav() {
     ['#skills', 'Skills'],
     ['#experience', 'Experience'],
     ['#education', 'Education'],
+    ['#awards', 'Awards'],
     ['#contact', 'Contact'],
   ]
   return (
@@ -128,6 +129,16 @@ function Project({ p }) {
   )
 }
 
+function AwardImage({ src, alt }) {
+  const [failed, setFailed] = useState(false)
+  if (!src || failed) return null
+  return (
+    <a className="award-image" href={src} target="_blank" rel="noreferrer">
+      <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+    </a>
+  )
+}
+
 function Entry({ title, org, period, points }) {
   return (
     <div className="card entry">
@@ -169,6 +180,21 @@ export default function App() {
         </Section>
         <Section id="education" title="Education">
           <div className="stack">{education.map((e) => <Entry key={e.degree} title={e.degree} org={e.school} period={e.period} points={e.details} />)}</div>
+        </Section>
+        <Section id="awards" title="Awards & achievements" subtitle="Recognition for research and communication.">
+          <div className="grid-2">
+            {awards.map((a) => (
+              <div key={a.title} className="card award">
+                <AwardImage src={a.image} alt={a.title} />
+                <div className="award-body">
+                  <span className="pill">{a.period}</span>
+                  <h3>{a.title}</h3>
+                  <p className="org">{a.org}</p>
+                  <p className="award-text">{a.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </Section>
         <Section id="contact" title="Let's build something">
           <div className="card contact">

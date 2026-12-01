@@ -4,12 +4,21 @@ export const profile = {
   name: 'Paniz Taghipour',
   title: 'Applied AI / ML Engineer',
   location: "St. John's, NL",
-  tagline:
-    'I take machine learning from notebook to working system: clean messy real-world data, build and evaluate models, and ship them as APIs and automated pipelines.',
+  eyebrow: 'Applied AI · Machine Learning · Data Engineering',
+  headline: 'Building AI systems that leave the notebook and run in the real world.',
+  intro:
+    "I'm Paniz Taghipour, a Computer Science MSc graduate from Memorial University of Newfoundland. I clean messy real-world data, build and evaluate models, and ship them as APIs and automated pipelines.",
   email: 'paniztgp2002@gmail.com',
   github: 'https://github.com/paniztgp2002',
   linkedin: 'https://www.linkedin.com/in/paniz-taghipour',
+  demo: 'https://support-ticket-triage-350p.onrender.com',
+  photo: './profile.jpg',
 }
+
+export const about = [
+  'I have an MSc in Computer Science from Memorial University of Newfoundland and over a year and a half of industry experience building machine learning models and data pipelines that other people rely on.',
+  'My work covers the whole path from raw data to a working system: cleaning and structuring real-world datasets, training and evaluating models, and deploying them as APIs and automated, containerized pipelines. I care about models that are not only accurate, but also explainable, measurable and useful to the team using them.',
+]
 
 export const highlights = [
   { value: 'MSc', label: 'Computer Science, Memorial University' },
@@ -21,65 +30,53 @@ export const projects = [
   {
     featured: true,
     name: 'Support Ticket Triage',
-    tag: 'LLM + ML API · deployed',
-    problem:
-      'Startup support teams spend hours reading tickets, deciding who owns them and looking up the same help articles.',
-    built:
-      'A FastAPI service that classifies messages into 77 intents, routes them to a team with a priority, retrieves help-centre articles and drafts a grounded reply with an LLM. Low-confidence and sensitive tickets go to a human.',
+    tag: 'Live',
+    description:
+      'An API that reads a customer support message, classifies it into one of 77 intents, routes it to the right team with a priority, and drafts a reply grounded in help-centre articles. Low-confidence and sensitive tickets go to a human.',
     results: [
-      '91.6% accuracy on 3,079 held-out queries at ~1.4 ms per query on CPU',
-      'Auto-handles 95% of tickets at 93.7% accuracy; a configurable threshold trades coverage for accuracy',
+      '91.6% accuracy on 3,079 held-out queries at about 4 ms per request',
+      'Auto-handles 95% of tickets at 93.7% accuracy, with a configurable confidence threshold',
       'Correct help article ranked first for all 32 hand-labelled evaluation questions',
     ],
-    next: 'Merge near-duplicate intents, embedding search, retrain on agent corrections.',
+    images: ['./projects/support-ticket-triage-demo.png', './projects/support-ticket-triage-escalation.png'],
     stack: ['Python', 'scikit-learn', 'FastAPI', 'LLM API', 'RAG', 'Docker', 'GitHub Actions', 'Render'],
     links: [
       { label: 'Live demo', href: 'https://support-ticket-triage-350p.onrender.com' },
-      { label: 'Code', href: 'https://github.com/paniztgp2002/support-ticket-triage' },
+      { label: 'Source code', href: 'https://github.com/paniztgp2002/support-ticket-triage' },
     ],
   },
   {
     name: 'Interpretable ML Benchmark',
-    tag: 'MSc research',
-    problem:
-      'High-dimensional, sparse tabular data where teams need models that are both accurate and explainable, not black boxes.',
-    built:
-      'A reproducible benchmarking framework comparing Neural Additive Models with Random Forests across four data representations, measuring both predictive performance and interpretability.',
-    results: [
-      'Systematic comparison of how data representation affects accuracy and interpretability',
-      'Automated experiment runs on HPC clusters with SLURM',
-    ],
-    next: 'Package the best pipeline as a reusable library.',
+    tag: 'Research',
+    description:
+      'A reproducible benchmarking framework comparing Neural Additive Models with Random Forests across four data representations on high-dimensional tabular data, measuring both predictive performance and interpretability.',
     stack: ['Python', 'PyTorch', 'scikit-learn', 'R', 'SLURM'],
     links: [],
   },
   {
     name: 'Automated Data Processing Pipeline',
-    tag: 'Industry · NuclIQ Biologics',
-    problem:
-      'Raw experimental data arrived in batches and was processed by hand, which was slow and hard to reproduce.',
-    built:
-      'Containerized, end-to-end pipelines that take raw data to analysis-ready tables and reports, running on multiple HPC clusters, with batch comparison and quality diagnostics.',
-    results: [
-      'Reproducible runs from a single job submission',
-      'Portable across clusters with Docker and Singularity containers',
-    ],
-    next: '',
+    tag: 'Industry',
+    description:
+      'Containerized, end-to-end pipelines at NuclIQ Biologics that take raw experimental data to analysis-ready tables and reports, with batch comparison and quality diagnostics, running reproducibly across multiple HPC clusters.',
     stack: ['Nextflow', 'Docker', 'Singularity', 'SLURM', 'Python', 'R'],
     links: [],
   },
   {
     name: 'Research Data Management Platform',
-    tag: 'Industry · Atlantic Cancer Research Institute',
-    problem:
-      'A research consortium needs one reliable system to track samples and data across sites.',
-    built:
-      'Feature development and data coordination on a Django web platform with a PostgreSQL backend, working from user change requests through pull requests and review.',
-    results: ['Shipping change requests from stakeholders into the production platform'],
-    next: '',
+    tag: 'Industry',
+    description:
+      'Feature development and data coordination at the Atlantic Cancer Research Institute on a Django web platform with a PostgreSQL backend, delivering stakeholder change requests through pull requests and review.',
     stack: ['Django', 'PostgreSQL', 'Python', 'Git'],
     links: [],
   },
+]
+
+export const skills = [
+  { group: 'Programming Languages', items: ['Python', 'R', 'SQL', 'Java', 'JavaScript', 'C / C++'] },
+  { group: 'ML & AI', items: ['PyTorch', 'scikit-learn', 'LLM APIs', 'RAG', 'Model evaluation', 'Interpretable ML'] },
+  { group: 'Backend & APIs', items: ['FastAPI', 'Django', 'REST APIs', 'PostgreSQL'] },
+  { group: 'Deployment & DevOps', items: ['Docker', 'Singularity', 'GitHub Actions', 'CI/CD', 'Linux', 'Git'] },
+  { group: 'Data & Pipelines', items: ['pandas', 'NumPy', 'Nextflow', 'SLURM / HPC'] },
 ]
 
 export const experience = [
@@ -91,7 +88,7 @@ export const experience = [
   },
   {
     role: 'Machine Learning & Data Pipeline Developer',
-    org: 'NuclIQ Biologics, St. John\'s',
+    org: "NuclIQ Biologics, St. John's, NL",
     period: '2025 to Oct 2026',
     points: [
       'Built and maintained automated, containerized data pipelines on HPC clusters.',
@@ -99,16 +96,15 @@ export const experience = [
       'Mitacs Business Strategy Internship (6 months).',
     ],
   },
-  {
-    role: 'MSc Computer Science',
-    org: 'Memorial University of Newfoundland',
-    period: 'Graduated Oct 2026',
-    points: ['Thesis on interpretable machine learning for high-dimensional data.'],
-  },
 ]
 
-export const skills = [
-  { group: 'ML & AI', items: ['PyTorch', 'scikit-learn', 'LLM APIs', 'RAG', 'Model evaluation', 'Interpretable ML'] },
-  { group: 'Engineering', items: ['Python', 'FastAPI', 'Django', 'SQL / PostgreSQL', 'REST APIs', 'Git'] },
-  { group: 'Deploy & Data', items: ['Docker', 'Singularity', 'GitHub Actions', 'Nextflow', 'SLURM / HPC', 'pandas'] },
+export const education = [
+  {
+    degree: 'Master of Science, Computer Science',
+    school: "Memorial University of Newfoundland, St. John's, NL",
+    period: 'Graduated Oct 2026',
+    details: [
+      'Thesis on how data representation and model choice affect classification of high-dimensional data, comparing interpretable neural models with Random Forests.',
+    ],
+  },
 ]

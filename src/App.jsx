@@ -1,14 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { experience, highlights, profile, projects, skills } from './content.js'
-
-const PHOTO = './profile.jpg' // put your photo in public/profile.jpg
-
-const focusAreas = [
-  { label: 'ML Systems & APIs', icon: 'server' },
-  { label: 'LLMs & RAG', icon: 'spark' },
-  { label: 'Interpretable ML', icon: 'eye' },
-  { label: 'Data Pipelines', icon: 'flow' },
-]
+import { useState } from 'react'
+import { about, education, experience, profile, projects, skills } from './content.js'
 
 function Icon({ name, size = 22 }) {
   const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }
@@ -40,79 +31,39 @@ function Icon({ name, size = 22 }) {
   }
 }
 
-function Starfield() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const canvas = ref.current
-    const ctx = canvas.getContext('2d')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let w, h, stars, raf
-    const colors = ['124,140,255', '54,214,195', '192,132,252', '220,225,240']
-    const resize = () => {
-      w = canvas.width = window.innerWidth
-      h = canvas.height = window.innerHeight
-      const count = Math.floor((w * h) / 7000)
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 1.4 + 0.3,
-        vx: (Math.random() - 0.5) * 0.12,
-        vy: (Math.random() - 0.5) * 0.12,
-        a: Math.random() * 0.6 + 0.2,
-        c: colors[Math.floor(Math.random() * colors.length)],
-      }))
-    }
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h)
-      for (const s of stars) {
-        s.x = (s.x + s.vx + w) % w
-        s.y = (s.y + s.vy + h) % h
-        ctx.beginPath()
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${s.c},${s.a})`
-        ctx.fill()
-      }
-      if (!reduce) raf = requestAnimationFrame(draw)
-    }
-    resize()
-    draw()
-    window.addEventListener('resize', resize)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
-  return <canvas ref={ref} className="starfield" aria-hidden="true" />
-}
-
 function Nav() {
   const links = [
-    ['#top', 'Home', 'home'],
-    ['#projects', 'Projects', 'folder'],
-    ['#experience', 'Experience', 'briefcase'],
-    ['#skills', 'Skills', 'tools'],
+    ['#about', 'About'],
+    ['#projects', 'Projects'],
+    ['#skills', 'Skills'],
+    ['#experience', 'Experience'],
+    ['#education', 'Education'],
+    ['#contact', 'Contact'],
   ]
   return (
     <header className="nav">
       <div className="wrap nav-inner">
-        <a href="#top" className="brand gradient-text">{profile.name}</a>
+        <a href="#top" className="brand">{profile.name}</a>
         <nav>
-          {links.map(([href, label, icon]) => (
-            <a key={href} href={href}><Icon name={icon} size={18} /><span>{label}</span></a>
-          ))}
+          {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
       </div>
     </header>
   )
 }
 
-function Avatar() {
+function PhotoCard() {
   const [failed, setFailed] = useState(false)
   const initials = profile.name.split(' ').map((n) => n[0]).join('')
   return (
-    <div className="avatar-ring">
-      <div className="avatar">
-        {failed ? <span className="avatar-initials">{initials}</span> : <img src={PHOTO} alt={profile.name} onError={() => setFailed(true)} />}
+    <div className="photo-wrap">
+      <div className="photo-card">
+        {failed ? <span className="photo-initials">{initials}</span> : <img src={profile.photo} alt={profile.name} onError={() => setFailed(true)} />}
+      </div>
+      <div className="photo-links">
+        <a href={`mailto:${profile.email}`}><Icon name="mail" size={17} /> Contact Me</a>
+        <a href={profile.github} target="_blank" rel="noreferrer"><Icon name="github" size={17} /> GitHub</a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={17} /> LinkedIn</a>
       </div>
     </div>
   )
@@ -123,34 +74,27 @@ function Hero() {
     <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div>
-          <p className="badge"><span className="pulse" /> Open to applied AI roles · {profile.location}</p>
-          <h1>{profile.title}</h1>
-          <p className="tagline">{profile.tagline}</p>
-          <div className="socials">
-            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-            <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" /></a>
-          </div>
-          <div className="focus">
-            {focusAreas.map((f) => (
-              <div key={f.label} className="focus-card">
-                <span className="focus-icon"><Icon name={f.icon} size={26} /></span>
-                <span>{f.label}</span>
-              </div>
-            ))}
+          <p className="eyebrow">{profile.eyebrow}</p>
+          <h1>{profile.headline}</h1>
+          <p className="intro">{profile.intro}</p>
+          <div className="actions">
+            <a className="btn primary" href="#projects">View Projects</a>
+            <a className="btn" href={profile.demo} target="_blank" rel="noreferrer">Try the Live Demo</a>
           </div>
         </div>
-        <Avatar />
+        <PhotoCard />
       </div>
+    </section>
+  )
+}
+
+function Section({ id, title, subtitle, children }) {
+  return (
+    <section id={id} className="section">
       <div className="wrap">
-        <div className="stats">
-          {highlights.map((h) => (
-            <div key={h.label} className="stat">
-              <div className="stat-value">{h.value}</div>
-              <div className="stat-label">{h.label}</div>
-            </div>
-          ))}
-        </div>
+        <h2>{title}</h2>
+        {subtitle && <p className="subtitle">{subtitle}</p>}
+        {children}
       </div>
     </section>
   )
@@ -158,97 +102,81 @@ function Hero() {
 
 function Project({ p }) {
   return (
-    <article className={`project ${p.featured ? 'featured' : ''}`}>
-      <div className="project-head">
-        <h3>{p.name}</h3>
-        <span className="tag">{p.tag}</span>
-      </div>
-      <div className="project-body">
-        <div>
-          <h4>Problem</h4>
-          <p>{p.problem}</p>
+    <article className={`card project ${p.featured ? 'featured' : ''}`}>
+      <div className="project-main">
+        <div className="project-head">
+          <h3>{p.name}</h3>
+          <span className={`pill ${p.tag === 'Live' ? 'pill-live' : ''}`}>{p.tag === 'Live' && <span className="live-dot" />}{p.tag}</span>
         </div>
-        <div>
-          <h4>What I built</h4>
-          <p>{p.built}</p>
-        </div>
-        <div>
-          <h4>Results</h4>
-          <ul>{p.results.map((r) => <li key={r}>{r}</li>)}</ul>
-        </div>
-        {p.next && (
-          <div>
-            <h4>Next</h4>
-            <p>{p.next}</p>
-          </div>
-        )}
-      </div>
-      <div className="project-foot">
+        <p className="project-text">{p.description}</p>
+        {p.results && <ul className="results">{p.results.map((r) => <li key={r}>{r}</li>)}</ul>}
         <div className="chips">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
         {p.links.length > 0 && (
           <div className="links">
-            {p.links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} →</a>
-            ))}
+            {p.links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} →</a>)}
           </div>
         )}
       </div>
+      {p.images && (
+        <div className="shots">
+          {p.images.map((src) => (
+            <a key={src} href={src} target="_blank" rel="noreferrer" className="shot"><img src={src} alt={`${p.name} screenshot`} loading="lazy" /></a>
+          ))}
+        </div>
+      )}
     </article>
   )
 }
 
-function Section({ id, title, kicker, children }) {
+function Entry({ title, org, period, points }) {
   return (
-    <section id={id} className="section">
-      <div className="wrap">
-        <p className="eyebrow">{kicker}</p>
-        <h2>{title}</h2>
-        {children}
-      </div>
-    </section>
+    <div className="card entry">
+      <h3>{title}</h3>
+      <p className="org">{org}</p>
+      <p className="period">{period}</p>
+      <ul>{points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+    </div>
   )
 }
 
 export default function App() {
+  const featured = projects.filter((p) => p.featured)
+  const others = projects.filter((p) => !p.featured)
   return (
     <>
-      <Starfield />
       <Nav />
       <main>
         <Hero />
-        <Section id="projects" kicker="Selected work" title="Projects">
-          <div className="projects">{projects.map((p) => <Project key={p.name} p={p} />)}</div>
+        <Section id="about" title="About me" subtitle="A short introduction to my background and the kind of work I enjoy building.">
+          <div className="card about">{about.map((para) => <p key={para}>{para}</p>)}</div>
         </Section>
-        <Section id="experience" kicker="Background" title="Experience">
-          <div className="timeline">
-            {experience.map((e) => (
-              <div key={e.role + e.org} className="job">
-                <div className="job-dot" />
-                <div>
-                  <div className="job-period">{e.period}</div>
-                  <h3>{e.role}</h3>
-                  <p className="org">{e.org}</p>
-                  <ul>{e.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                </div>
-              </div>
-            ))}
-          </div>
+        <Section id="projects" title="Projects" subtitle="Selected work, from a deployed AI application to research and production pipelines.">
+          {featured.map((p) => <Project key={p.name} p={p} />)}
+          <div className="grid-3">{others.map((p) => <Project key={p.name} p={p} />)}</div>
         </Section>
-        <Section id="skills" kicker="Toolbox" title="Skills">
-          <div className="skills">
+        <Section id="skills" title="Skills" subtitle="Tools and technologies I use in projects and at work.">
+          <div className="grid-3">
             {skills.map((g) => (
-              <div key={g.group} className="skill-group">
+              <div key={g.group} className="card skill-group">
                 <h3>{g.group}</h3>
                 <div className="chips">{g.items.map((i) => <span key={i} className="chip">{i}</span>)}</div>
               </div>
             ))}
           </div>
         </Section>
-        <Section id="contact" kicker="Get in touch" title="Let's build something">
-          <p className="contact-text">Open to applied AI and ML engineering roles in Newfoundland and Labrador.</p>
-          <div className="actions">
-            <a className="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <Section id="experience" title="Experience">
+          <div className="stack">{experience.map((e) => <Entry key={e.role} title={e.role} org={e.org} period={e.period} points={e.points} />)}</div>
+        </Section>
+        <Section id="education" title="Education">
+          <div className="stack">{education.map((e) => <Entry key={e.degree} title={e.degree} org={e.school} period={e.period} points={e.details} />)}</div>
+        </Section>
+        <Section id="contact" title="Let's build something">
+          <div className="card contact">
+            <p>Open to applied AI and ML engineering roles in Newfoundland and Labrador.</p>
+            <div className="actions">
+              <a className="btn primary" href={`mailto:${profile.email}`}><Icon name="mail" size={18} /> {profile.email}</a>
+              <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={18} /> LinkedIn</a>
+            </div>
           </div>
         </Section>
       </main>

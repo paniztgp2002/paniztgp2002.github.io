@@ -32,15 +32,15 @@ export const projects = [
     name: 'Support Ticket Triage',
     tag: 'Live',
     description:
-      'An API that reads a customer support message, classifies it into one of 77 intents, routes it to the right team with a priority, and drafts a reply grounded in help-centre articles. Low-confidence and sensitive tickets go to a human.',
+      'An API that reads a customer support message, classifies it into one of 77 intents, routes it to the right team with a priority, and drafts a reply grounded in help-centre articles. An agent mode lets an LLM decide which tools to call (classify, search the help centre, escalate to a human) and shows each step it took.',
     results: [
       '91.6% accuracy on 3,079 held-out queries at about 4 ms per request',
       'Auto-handles 95% of tickets at 93.7% accuracy, with a configurable confidence threshold',
       'Correct help article ranked first for all 32 hand-labelled evaluation questions',
       'Fine-tuned DistilBERT for comparison: only 0.35 points more accurate but 6.6x slower on CPU and 11x larger, so the lighter model stays in production',
     ],
-    images: ['./projects/support-ticket-triage-demo.png', './projects/support-ticket-triage-escalation.png'],
-    stack: ['Python', 'scikit-learn', 'FastAPI', 'LLM API', 'RAG', 'Docker', 'GitHub Actions', 'Render'],
+    images: ['./projects/support-ticket-triage-demo.png', './projects/support-ticket-triage-agent.png'],
+    stack: ['Python', 'scikit-learn', 'FastAPI', 'Claude API', 'AI agents', 'Tool use', 'RAG', 'Docker', 'GitHub Actions', 'Render'],
     links: [
       { label: 'Live demo', href: 'https://support-ticket-triage-350p.onrender.com' },
       { label: 'Source code', href: 'https://github.com/paniztgp2002/support-ticket-triage' },
@@ -110,7 +110,7 @@ export const projects = [
 
 export const skills = [
   { group: 'Programming Languages', items: ['Python', 'R', 'SQL', 'Java', 'JavaScript', 'C / C++'] },
-  { group: 'ML & AI', items: ['PyTorch', 'scikit-learn', 'Hugging Face Transformers', 'Computer vision', 'Regression', 'LLM APIs', 'RAG', 'Model evaluation', 'Interpretable ML'] },
+  { group: 'ML & AI', items: ['PyTorch', 'scikit-learn', 'Hugging Face Transformers', 'Computer vision', 'Regression', 'LLM APIs', 'AI agents', 'RAG', 'Model evaluation', 'Interpretable ML'] },
   { group: 'Backend & APIs', items: ['FastAPI', 'Django', 'REST APIs', 'PostgreSQL'] },
   { group: 'Deployment & DevOps', items: ['Docker', 'Singularity', 'ONNX Runtime', 'GitHub Actions', 'CI/CD', 'Linux', 'Git'] },
   { group: 'Data & Pipelines', items: ['pandas', 'NumPy', 'Nextflow', 'SLURM / HPC'] },
